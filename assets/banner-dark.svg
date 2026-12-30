@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" role="img" aria-label="Bruno Santana — Full Stack Developer">
+  <defs>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#30363D" opacity="0.55" />
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#818CF8" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="softGlow" cx="82%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="lineClip">
+      <rect x="60" y="156" width="360" height="2.5" rx="1.25" />
+    </clipPath>
+    <style>
+      .sans { font-family: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.85); }
+      }
+      @keyframes blinkCursor {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes radarPulse {
+        0% { r: 6; opacity: 0.7; }
+        100% { r: 58; opacity: 0; }
+      }
+      @keyframes shimmerMove {
+        0% { transform: translateX(-140px); }
+        60%, 100% { transform: translateX(420px); }
+      }
+      @keyframes floatNode {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.4s ease-in-out infinite; }
+      .cursor { animation: blinkCursor 1.1s step-end infinite; }
+      .orbit-cw { transform-origin: 96px 96px; animation: spinSlow 26s linear infinite; }
+      .orbit-ccw { transform-origin: 96px 96px; animation: spinReverse 15s linear infinite; }
+      .radar { animation: radarPulse 3.6s ease-out infinite; }
+      .shimmer { animation: shimmerMove 4.2s ease-in-out infinite; }
+      .float { animation: floatNode 4.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Base container -->
+  <rect x="0.75" y="0.75" width="998.5" height="278.5" rx="16" fill="#0D1117" stroke="#21262D" stroke-width="1.5" />
+  <rect x="1" y="1" width="998" height="278" rx="16" fill="url(#dotGrid)" />
+  <rect x="1" y="1" width="998" height="278" rx="16" fill="url(#softGlow)" />
+
+  <!-- Architectural corner marks -->
+  <g stroke="#30363D" stroke-width="1.25" fill="none">
+    <path d="M 24 38 L 24 24 L 38 24" />
+    <path d="M 962 24 L 976 24 L 976 38" />
+    <path d="M 24 242 L 24 256 L 38 256" />
+    <path d="M 962 256 L 976 256 L 976 242" />
+  </g>
+
+  <!-- Animated Orbital Minimalist Stage (right side) -->
+  <g transform="translate(734, 44)" class="float">
+    <rect x="6" y="6" width="180" height="180" rx="16" fill="#161B22" fill-opacity="0.75" stroke="#21262D" stroke-width="1.2" />
+
+    <!-- Crosshair axes -->
+    <line x1="28" y1="96" x2="164" y2="96" stroke="#21262D" stroke-width="1" />
+    <line x1="96" y1="28" x2="96" y2="164" stroke="#21262D" stroke-width="1" />
+
+    <!-- Expanding radar wave -->
+    <circle cx="96" cy="96" r="10" fill="none" stroke="#38BDF8" stroke-width="1" class="radar" />
+
+    <!-- Outer rotating dashed orbit + satellite -->
+    <g class="orbit-cw">
+      <circle cx="96" cy="96" r="58" fill="none" stroke="#30363D" stroke-width="1.2" stroke-dasharray="4 6" />
+      <circle cx="154" cy="96" r="3.5" fill="#818CF8" />
+      <circle cx="38" cy="96" r="2.2" fill="#38BDF8" opacity="0.75" />
+    </g>
+
+    <!-- Inner counter-rotating arc + node -->
+    <g class="orbit-ccw">
+      <circle cx="96" cy="96" r="34" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="60 40" />
+      <circle cx="96" cy="62" r="3.2" fill="#38BDF8" />
+    </g>
+
+    <!-- Core -->
+    <circle cx="96" cy="96" r="4.5" fill="#F0F6FC" />
+    <circle cx="96" cy="96" r="9" fill="#38BDF8" opacity="0.18" />
+
+    <!-- Micro HUD label -->
+    <text x="20" y="174" class="mono" font-size="9.5" fill="#6E7681" letter-spacing="0.8">SYS // ONLINE</text>
+    <circle cx="168" cy="170.5" r="2.5" fill="#3FB950" class="pulse" />
+  </g>
+
+  <!-- Top metadata bar -->
+  <g transform="translate(60, 58)">
+    <circle cx="4" cy="-4" r="3.5" fill="#38BDF8" class="pulse" />
+    <text x="16" y="0" class="mono" font-size="12" fill="#8B949E" letter-spacing="1.2">@BRUNOSPDEV  ·  SERGIPE, BRASIL</text>
+  </g>
+
+  <!-- Main typographic lockup -->
+  <text x="60" y="134" class="sans" font-size="54" font-weight="600" fill="#F0F6FC" letter-spacing="-1.5">Bruno Santana<tspan dx="3" fill="#38BDF8" font-weight="400" class="cursor">_</tspan></text>
+
+  <!-- Accent hairline with animated light sweep -->
+  <rect x="60" y="156" width="360" height="2.5" rx="1.25" fill="url(#accentLine)" />
+  <g clip-path="url(#lineClip)">
+    <rect x="60" y="156" width="110" height="2.5" fill="url(#shimmerGrad)" class="shimmer" />
+  </g>
+
+  <!-- Subtitle PT / EN -->
+  <text x="60" y="194" class="sans" font-size="18.5" font-weight="400" fill="#C9D1D9">Desenvolvedor Full Stack  ·  Full Stack Developer</text>
+  <text x="60" y="224" class="mono" font-size="12.5" fill="#8B949E">Java · Spring Boot · React · TypeScript  |  Sistemas de Informação @ UNIT</text>
+</svg>
